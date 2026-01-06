@@ -1,0 +1,42 @@
+<!-- Loader -->
+<div *ngIf="!slides.length" class="skeleton-banner"></div>
+
+<!-- Carousel -->
+<div class="swiper mySwiper" *ngIf="slides.length">
+
+  <div class="swiper-wrapper">
+
+    <div class="swiper-slide" *ngFor="let s of slides">
+
+      <div class="banner-card">
+        <div class="banner-grid">
+
+          <div class="left">
+            <img [src]="s.image" />
+          </div>
+
+          <div class="right">
+            <h5 class="title">{{ s.title | slice:0:75 }}...</h5>
+
+            <div class="rating">⭐ {{ s.rating }}</div>
+
+            <div class="price">
+              ₹{{ s.price }}
+              <small class="old">₹{{ s.oldPrice }}</small>
+            </div>
+
+            <button class="btn-details">Tap to view details</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+
+</div>

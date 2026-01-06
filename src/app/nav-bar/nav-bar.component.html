@@ -1,1 +1,48 @@
-<p>nav-bar works!</p>
+<nav class="topbar">
+  <div class="left">
+    <div class="logo">
+      <i class="bi bi-bag"></i>
+      <span class="brand">myVKart</span>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search products..." />
+    <button>
+      <i class="bi bi-search"></i>
+    </button>
+  </div>
+
+  <div class="right">
+    <div class="icon">
+      <i class="bi bi-cart"></i>
+    </div>
+
+    <div class="icon">
+      <i class="bi bi-bag-check"></i>
+      <span class="badge">1</span>
+    </div>
+
+    <div class="user" (click)="toggleMenu()">
+      <div class="user-main">
+        <!-- <i class="bi bi-person"></i> -->
+        <img src="assets/logo.jpg" class="user-logo" alt="logo" />
+
+        <span class="user-name">Vishnu</span>
+        <i class="bi bi-caret-down-fill dropdown-icon"></i>
+      </div>
+      <small>Sign in</small>
+    </div>
+
+    <div class="menu" *ngIf="showMenu">
+      <ul>
+        <li><i class="bi bi-person"></i> New customer? Start here.</li>
+        <li><i class="bi bi-box-arrow-in-right"></i> Sign in</li>
+        <li><i class="bi bi-person-badge"></i> Your Account</li>
+        <li><i class="bi bi-cart"></i> Cart</li>
+        <li><i class="bi bi-heart"></i> Wishlist</li>
+        <li><i class="bi bi-bag"></i> Orders</li>
+      </ul>
+    </div>
+  </div>
+</nav>

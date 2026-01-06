@@ -1,0 +1,41 @@
+<div class="container my-4">
+  <div class="row g-3" *ngIf="products.length">
+    <div class="col-12 col-md-4 col-lg-4 mb-4" *ngFor="let p of products">
+      <div class="card fresh-card h-100">
+        <span class="badge-pill" *ngIf="p.discount > 0">
+          {{ p.discount }}% OFF</span
+        >
+
+        <div class="img-box">
+          <img [src]="p.images?.[0] || p.image_url" [alt]="p.title" />
+        </div>
+
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h6 class="title text-truncate-2">{{ p.title }}</h6>
+
+            <span class="rating-badge">
+              <i class="bi bi-star-fill"></i>
+              {{ p.rating }}
+            </span>
+          </div>
+
+          <div class="prices mb-2">
+            <span class="final">${{ p.price }}</span>
+            <span class="old">${{ p.originalPrice }}</span>
+          </div>
+
+          <span class="availability">
+            {{ p.availability }}
+          </span>
+
+          <div class="actions">
+            <button><i class="bi bi-eye"></i></button>
+            <button><i class="bi bi-heart"></i></button>
+            <button><i class="bi bi-cart"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
